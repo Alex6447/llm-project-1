@@ -1,0 +1,13 @@
+services:
+  llm-bot:
+    build: .
+    container_name: llm-telegram-assistant
+    env_file:
+      - .env
+    volumes:
+      # Монтирование логов на хост (согласно @vision.md)
+      - ./app.log:/app/app.log
+      # Для разработки можно монтировать код (опционально)
+      # - ./src:/app/src
+    restart: unless-stopped
+    
